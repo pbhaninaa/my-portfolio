@@ -44,7 +44,7 @@
             autocomplete="off"
           />
           <button type="submit" class="chat-send" :disabled="loading || !input.trim()">
-            Send
+            {{ loading ? 'Sending question' : 'Send question' }}
           </button>
         </form>
       </div>
@@ -232,6 +232,7 @@ watch(open, (isOpen) => {
   border-color: var(--color-accent);
 }
 .chat-send {
+  min-height: 45px;
   padding: 0.65rem 1.25rem;
   border: none;
   border-radius: var(--radius-md);
@@ -240,10 +241,14 @@ watch(open, (isOpen) => {
   font-weight: 600;
   font-size: 0.9rem;
   cursor: pointer;
-  transition: opacity 0.2s;
+  transition: opacity 0.2s, transform 0.1s, filter 0.15s;
 }
 .chat-send:hover:not(:disabled) {
   opacity: 0.9;
+  filter: brightness(0.95);
+}
+.chat-send:active:not(:disabled) {
+  transform: scale(0.98);
 }
 .chat-send:disabled {
   opacity: 0.5;

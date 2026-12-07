@@ -18,7 +18,7 @@
         <span class="dot">·</span>
         <a :href="profile.contact.linkedinUrl" target="_blank" rel="noopener" @click="closeIfOpen()">LinkedIn</a>
       </div>
-      <div class="cta hero-anim">
+      <div class="cta hero-anim action-cluster">
         <a href="#projects" class="btn btn-primary" @click.prevent="handleAnchorClick('#projects')">See My Work</a>
         <a href="#contact" class="btn btn-secondary" @click.prevent="handleAnchorClick('#contact')">Get in Touch</a>
       </div>
@@ -186,15 +186,22 @@ const heroIntroHtml = computed(() =>
   justify-content: center;
 }
 .btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 45px;
   padding: 0.85rem 1.75rem;
   border-radius: var(--radius-md);
   font-weight: 600;
   font-size: 0.95rem;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.15s ease;
 }
 .btn:hover {
   transform: translateY(-2px);
+  filter: brightness(0.95);
+}
+.btn:active {
+  transform: scale(0.98);
 }
 .btn-primary {
   background: var(--color-accent);
